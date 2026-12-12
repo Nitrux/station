@@ -82,6 +82,7 @@ $APT_COMMAND install -y --no-install-recommends \
 mkdir -p /etc/apt/keyrings
 
 curl -fsSL https://packagecloud.io/nitrux/mauikit/gpgkey | gpg --dearmor -o /etc/apt/keyrings/nitrux-mauikit.gpg
+curl -fsSL https://packagecloud.io/nitrux/testing/gpgkey | gpg --dearmor -o /etc/apt/keyrings/nitrux-testing.gpg
 
 cat <<EOF > /etc/apt/sources.list.d/nitrux-mauikit.sources
 Types: deb
@@ -93,7 +94,18 @@ Signed-By: /etc/apt/keyrings/nitrux-mauikit.gpg
 Enabled: yes
 EOF
 
+cat <<EOF > /etc/apt/sources.list.d/nitrux-testing.sources
+Types: deb
+Description: Nitrux Testing Repo
+URIs: https://packagecloud.io/nitrux/testing/debian/
+Suites: duke
+Components: main
+Signed-By: /etc/apt/keyrings/nitrux-testing.gpg
+Enabled: yes
+EOF
+
 $APT_COMMAND update -q
 $APT_COMMAND install -y --no-install-recommends \
+    libghostty-vt-dev \
     mauikit-filebrowsing \
     mauikit-terminal
